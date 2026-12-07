@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마미픽 | 애 셋 엄마의 N잡 기록</title>
+<meta name="description" content="애 셋 재우고 노트북 켜는 엄마. 블로그·전자책·체험단으로 파이프라인 만드는 중. 직접 해보고 되는 것만 기록해요.">
+<meta name="theme-color" content="#FBE5A6">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="마미픽 | 애 셋 엄마의 N잡 기록">
+<meta property="og:description" content="블로그·전자책·체험단으로 파이프라인 만드는 중. 직접 해보고 되는 것만 기록해요.">
+<meta property="og:image" content="https://psykr0327.github.io/mommypick/img/profile_bear.jpg">
+<meta property="og:image:width" content="340">
+<meta property="og:image:height" content="340">
+<meta property="og:url" content="https://psykr0327.github.io/mommypick/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://psykr0327.github.io/mommypick/">
+<link rel="apple-touch-icon" href="img/profile_bear.jpg">
+<link rel="icon" href="img/profile_bear.jpg">
+<style>
+  :root{
+    --bg:#FBE5A6;
+    --bg-2:#F9DC93;
+    --card:rgba(255,255,255,.58);
+    --card-hover:rgba(255,255,255,.78);
+    --white:#fff;
+    --ink:#3B2D1C;
+    --ink-soft:#7A6450;
+    --line:rgba(120,92,45,.22);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{
+    background:
+      radial-gradient(120% 55% at 50% 0%, #FDEDC0 0%, rgba(253,237,192,0) 55%),
+      linear-gradient(180deg,#FCE8AE 0%, #FBE3A2 40%, #F9DD97 100%);
+    background-repeat:no-repeat;
+    background-size:100% 100%;
+    min-height:100%;
+  }
+  body{
+    min-height:100dvh;
+    background:transparent;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:calc(env(safe-area-inset-top) + 44px) 20px calc(env(safe-area-inset-bottom) + 36px);
+    display:flex;
+    justify-content:center;
+  }
+  .wrap{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center}
+
+  /* ---------- profile ---------- */
+  .avatar{
+    width:132px;height:132px;
+    border-radius:44px;
+    background:#fff;
+    box-shadow:0 10px 24px rgba(146,108,36,.16), 0 2px 6px rgba(146,108,36,.08);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    margin-bottom:22px;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.16)}
+
+  h1{
+    font-size:23px;
+    line-height:1.42;
+    font-weight:800;
+    letter-spacing:-.4px;
+    margin:0 0 16px;
+    text-align:center;
+  }
+  h1 .bar{font-weight:700;opacity:.45;padding:0 4px}
+
+  .intro{
+    margin:0 0 22px;
+    padding:0;
+    list-style:none;
+    text-align:center;
+    font-size:15px;
+    line-height:2.05;
+    font-weight:500;
+    color:#4A3925;
+    letter-spacing:-.3px;
+  }
+  .intro li{white-space:nowrap}
+  .intro .em{font-size:15px;margin-right:2px}
+
+  /* ---------- collab ---------- */
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;
+    border:0;cursor:pointer;
+    background:#fff;
+    color:var(--ink);
+    font-family:inherit;
+    font-size:15px;font-weight:700;
+    padding:14px 22px;
+    border-radius:999px;
+    box-shadow:0 8px 18px rgba(146,108,36,.16), 0 1px 2px rgba(146,108,36,.10);
+    transition:transform .18s ease, box-shadow .18s ease;
+    text-decoration:none;
+  }
+  .pill:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(146,108,36,.20)}
+  .pill:active{transform:translateY(0) scale(.98)}
+  .pill svg{display:block;opacity:.8}
+
+  /* ---------- link cards ---------- */
+  .links{width:100%;margin-top:28px;display:flex;flex-direction:column;gap:12px}
+  .link-card{
+    display:flex;align-items:center;gap:13px;
+    padding:12px;
+    border-radius:24px;
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.55);
+    box-shadow:0 4px 14px rgba(146,108,36,.07);
+    text-decoration:none;color:inherit;
+    transition:transform .18s ease, background .18s ease, box-shadow .18s ease;
+  }
+  .link-card:hover{transform:translateY(-2px);background:var(--card-hover);box-shadow:0 10px 20px rgba(146,108,36,.13)}
+  .link-card:active{transform:translateY(0) scale(.995)}
+  .link-card .thumb{
+    flex:0 0 58px;width:58px;height:58px;
+    border-radius:18px;background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    box-shadow:0 2px 6px rgba(146,108,36,.10);
+  }
+  .link-card .thumb img{width:100%;height:100%;object-fit:contain}
+  .link-card .txt{flex:1;min-width:0;text-align:center;padding-right:4px}
+  .link-card .t1{
+    display:block;font-size:15.5px;font-weight:700;letter-spacing:-.3px;
+    line-height:1.42;word-break:keep-all;
+  }
+  .link-card .t2{
+    display:block;font-size:12px;font-weight:500;color:var(--ink-soft);
+    margin-top:3px;letter-spacing:-.1px;line-height:1.35;
+  }
+
+  /* 쿠팡 추천템 카드 */
+  .link-card.pick{
+    background:linear-gradient(180deg,rgba(255,255,255,.80),rgba(255,252,244,.62));
+    border-color:rgba(255,255,255,.9);
+    box-shadow:0 6px 18px rgba(146,108,36,.11), 0 1px 2px rgba(146,108,36,.06);
+  }
+  .link-card.pick:hover{background:linear-gradient(180deg,#fff,rgba(255,250,238,.82))}
+  .link-card .tag{
+    display:inline-block;vertical-align:1px;
+    font-size:10.5px;font-weight:700;letter-spacing:0;
+    color:#8A6420;background:#FCE9AE;
+    border-radius:6px;padding:1.5px 6px;margin-right:5px;
+  }
+
+  /* ---------- divider ---------- */
+  .hr{
+    width:100%;margin:26px 0 4px;
+    border:0;border-top:1.5px dashed var(--line);
+  }
+
+  /* ---------- channels ---------- */
+  .channels{
+    width:100%;margin-top:24px;
+    display:flex;justify-content:center;gap:34px;
+  }
+  .ch{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink-soft)}
+  .ch .circle{
+    width:54px;height:54px;border-radius:50%;
+    background:rgba(255,255,255,.85);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(146,108,36,.10);
+    transition:transform .18s ease, background .18s ease;
+  }
+  .ch:hover .circle{transform:translateY(-2px);background:#fff}
+  .ch .circle svg{display:block}
+  .ch .lbl{font-size:12px;font-weight:600;letter-spacing:-.1px}
+
+  /* ---------- footer ---------- */
+  .disclosure{
+    width:100%;margin-top:26px;
+    font-size:10.5px;line-height:1.65;font-weight:500;
+    color:rgba(90,68,38,.52);
+    text-align:center;letter-spacing:-.1px;
+    word-break:keep-all;
+  }
+
+  footer{
+    margin-top:22px;
+    font-size:11.5px;
+    color:rgba(90,68,38,.55);
+    text-align:center;
+    line-height:1.7;
+    letter-spacing:-.1px;
+  }
+  footer strong{font-weight:700;color:rgba(90,68,38,.68)}
+
+  /* ---------- modal ---------- */
+  .modal[hidden]{display:none}
+  .modal{
+    position:fixed;inset:0;z-index:50;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+  }
+  .modal .backdrop{position:absolute;inset:0;background:rgba(58,43,20,.32);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .modal .sheet{
+    position:relative;
+    width:100%;max-width:340px;
+    background:#FFFDF6;
+    border-radius:26px;
+    padding:26px 22px 20px;
+    box-shadow:0 24px 50px rgba(70,50,15,.28);
+    animation:pop .22s ease-out;
+    text-align:center;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+  .modal h2{font-size:18px;font-weight:800;margin:0 0 8px;letter-spacing:-.3px}
+  .modal p{font-size:13.5px;line-height:1.7;color:#6B5740;margin:0 0 16px;letter-spacing:-.2px}
+  .mailbox{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    background:#FDF0CC;
+    border-radius:14px;
+    padding:13px 10px;
+    font-size:14.5px;font-weight:700;
+    letter-spacing:.1px;
+    word-break:break-all;
+  }
+  .mailbox svg{flex:0 0 auto;opacity:.6}
+  .modal .actions{display:flex;gap:8px;margin-top:14px}
+  .modal button,.modal a.btn{
+    flex:1;
+    font-family:inherit;font-size:14px;font-weight:700;
+    padding:13px 10px;border-radius:14px;border:0;cursor:pointer;
+    text-align:center;text-decoration:none;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  .modal button:active,.modal a.btn:active{transform:scale(.97)}
+  .btn-ghost{background:#F1E6CF;color:#5C4A31}
+  .btn-main{background:#3B2D1C;color:#FFF6E0}
+  .modal .close{
+    position:absolute;top:12px;right:14px;
+    background:none;color:#A08B6C;font-size:20px;line-height:1;
+    padding:6px;flex:0 0 auto;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 28px);
+    transform:translate(-50%,14px);
+    background:rgba(59,45,28,.92);color:#FFF6E0;
+    font-size:13px;font-weight:600;
+    padding:11px 18px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .22s ease, transform .22s ease;
+    z-index:60;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- entrance ---------- */
+  .fade{opacity:0;transform:translateY(10px);animation:fadeUp .5s ease forwards}
+  @keyframes fadeUp{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .fade{opacity:1;transform:none;animation:none}
+    *{transition:none!important}
+  }
+  @media (max-width:340px){
+    .intro{font-size:14px}
+    .intro li{white-space:normal}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="avatar fade" style="animation-delay:.02s">
+    <img src="img/profile_bear.jpg" alt="마미픽 캐릭터" width="132" height="132">
+  </div>
+
+  <h1 class="fade" style="animation-delay:.08s">마미픽<span class="bar">|</span>애 셋 엄마의 N잡 기록</h1>
+
+  <ul class="intro fade" style="animation-delay:.14s">
+    <li><span class="em">💻</span>애 셋 재우고 노트북 켜는 엄마</li>
+    <li><span class="em">💰</span>블로그·전자책·체험단으로 파이프라인 만드는 중</li>
+    <li><span class="em">🔍</span>직접 해보고 되는 것만 기록해요</li>
+  </ul>
+
+  <button class="pill fade" id="collabBtn" style="animation-delay:.20s" aria-haspopup="dialog">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/>
+    </svg>
+    협업 제안
+  </button>
+
+  <div class="links">
+    <a class="link-card pick fade" style="animation-delay:.24s" href="https://link.coupang.com/a/jhRbavMrCu" target="_blank" rel="noopener noreferrer">
+      <span class="thumb"><img src="img/icon_ball.jpg" alt=""></span>
+      <span class="txt">
+        <span class="t1">릴스 속 그 반짝이 공</span>
+        <span class="t2"><span class="tag">쿠팡</span>불빛 나는 탱탱볼 · 비슷한 상품</span>
+      </span>
+    </a>
+
+    <a class="link-card pick fade" style="animation-delay:.28s" href="https://link.coupang.com/a/jhRdHiPLPM" target="_blank" rel="noopener noreferrer">
+      <span class="thumb"><img src="img/icon_shop.jpg" alt=""></span>
+      <span class="txt">
+        <span class="t1">마미픽 추천템 2</span>
+        <span class="t2"><span class="tag">쿠팡</span>직접 골라본 아이템</span>
+      </span>
+    </a>
+
+    <a class="link-card fade" style="animation-delay:.32s" href="https://kmong.com/gig/862833" target="_blank" rel="noopener">
+      <span class="thumb"><img src="img/icon_book.jpg" alt=""></span>
+      <span class="txt">
+        <span class="t1">무인과자점 1년차 실전 매뉴얼</span>
+        <span class="t2">크몽 전자책 · 1.9만 원부터</span>
+      </span>
+    </a>
+
+    <a class="link-card fade" style="animation-delay:.36s" href="https://blog.naver.com/psy0225" target="_blank" rel="noopener">
+      <span class="thumb"><img src="img/icon_blog.jpg" alt=""></span>
+      <span class="txt">
+        <span class="t1">네이버 블로그 '엄마취향'</span>
+        <span class="t2">초등맘·살림·직접 써본 후기</span>
+      </span>
+    </a>
+
+    <a class="link-card fade" style="animation-delay:.40s" href="https://cheheom-jjakkung.netlify.app" target="_blank" rel="noopener">
+      <span class="thumb"><img src="img/icon_gift.jpg" alt=""></span>
+      <span class="txt">
+        <span class="t1">체험짝꿍 사전신청</span>
+        <span class="t2">체험단 같이 갈 짝꿍 매칭</span>
+      </span>
+    </a>
+
+    <a class="link-card fade" style="animation-delay:.44s" href="https://psykr.gumroad.com/l/korean-unmanned-stores" target="_blank" rel="noopener">
+      <span class="thumb"><img src="img/icon_globe.jpg" alt=""></span>
+      <span class="txt">
+        <span class="t1">해외판 전자책 (English)</span>
+        <span class="t2">Gumroad · $19</span>
+      </span>
+    </a>
+  </div>
+
+  <hr class="hr">
+
+  <div class="channels fade" style="animation-delay:.48s">
+    <a class="ch" href="https://www.threads.com/@psy3got" target="_blank" rel="noopener">
+      <span class="circle">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#3B2D1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M15.6 8.4v5.1a2.2 2.2 0 0 0 4.3.8"/>
+        </svg>
+      </span>
+      <span class="lbl">스레드</span>
+    </a>
+    <a class="ch" href="https://www.instagram.com/psy3got" target="_blank" rel="noopener">
+      <span class="circle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2D1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5.4"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1" fill="#3B2D1C" stroke="none"/>
+        </svg>
+      </span>
+      <span class="lbl">인스타</span>
+    </a>
+    <a class="ch" href="https://hisjse.tistory.com" target="_blank" rel="noopener">
+      <span class="circle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2D1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5.5 6.5h13M12 6.5V18.5"/>
+        </svg>
+      </span>
+      <span class="lbl">티스토리</span>
+    </a>
+  </div>
+
+  <p class="disclosure fade" style="animation-delay:.52s">
+    일부 링크는 쿠팡 파트너스 활동의 일환으로,<br>
+    이에 따른 일정액의 수수료를 제공받습니다.
+  </p>
+
+  <footer>
+    <strong>마미픽</strong> · 애 셋 엄마의 N잡 기록<br>
+    © 2026 MommyPick
+  </footer>
+</div>
+
+<div class="modal" id="collabModal" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="collabTitle">
+    <button class="close" data-close aria-label="닫기">×</button>
+    <h2 id="collabTitle">협업 제안</h2>
+    <p>체험단·제휴·원고 문의는<br>아래 메일로 편하게 보내주세요.</p>
+    <div class="mailbox">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/>
+      </svg>
+      <span id="mailText">psy0225@naver.com</span>
+    </div>
+    <div class="actions">
+      <button class="btn-ghost" id="copyBtn">주소 복사</button>
+      <a class="btn btn-main" href="mailto:psy0225@naver.com?subject=%5B%EB%A7%88%EB%AF%B8%ED%94%BD%5D%20%ED%98%91%EC%97%85%20%EC%A0%9C%EC%95%88" id="mailBtn">메일 보내기</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">메일 주소를 복사했어요</div>
+
+<script>
+  (function(){
+    var modal = document.getElementById('collabModal');
+    var openBtn = document.getElementById('collabBtn');
+    var toast = document.getElementById('toast');
+    var toastTimer;
+
+    function open(){ modal.hidden = false; document.body.style.overflow='hidden'; }
+    function close(){ modal.hidden = true; document.body.style.overflow=''; }
+
+    openBtn.addEventListener('click', open);
+    modal.addEventListener('click', function(e){
+      if (e.target.hasAttribute('data-close')) close();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && !modal.hidden) close();
+    });
+
+    function showToast(){
+      toast.classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 1800);
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', function(){
+      var mail = 'psy0225@naver.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(mail).then(showToast, fallback);
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = mail; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast(); } catch(err){}
+        document.body.removeChild(ta);
+      }
+    });
+
+    document.getElementById('mailBtn').addEventListener('click', function(){ setTimeout(close, 400); });
+  })();
+</script>
+</body>
+</html>
