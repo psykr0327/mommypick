@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>체험짝꿍 모바일 미리보기</title>
+<style>
+  html,body{margin:0;padding:0;background:#ded5c6}
+  .row{display:flex;gap:0}
+  iframe{width:390px;height:844px;border:0;display:block;background:#fffdf9}
+</style></head>
+<body>
+<div class="row">
+  <iframe data-src="./index.html?fresh=1&tab=home"></iframe>
+  <iframe data-src="./index.html?fresh=1&tab=create"></iframe>
+  <iframe data-src="./index.html?fresh=1&tab=ledger"></iframe>
+  <iframe data-src="./index.html?fresh=1&tab=guide"></iframe>
+</div>
+<script>
+  const t = Date.now();
+  document.querySelectorAll('iframe').forEach((f, i) => { f.src = f.dataset.src + '&cb=' + t + i; });
+</script>
+</body></html>
