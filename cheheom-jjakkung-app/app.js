@@ -20,6 +20,8 @@ const CATS = [
 ];
 const CAT_MAP = Object.fromEntries(CATS.map(c => [c.id, c]));
 const STORE = { posts: "cjj.posts.v1", ledger: "cjj.ledger.v1", checks: "cjj.checks.v1", seeded: "cjj.seeded.v1", dismissed: "cjj.iosBanner.v1" };
+/* ?fresh=1 : 저장된 내역을 무시하고 깨끗한 예시 상태로 열기(미리보기·공유용) */
+const FRESH = new URLSearchParams(location.search).get("fresh") === "1";
 
 /* ---------- 저장소 ---------- */
 function load(key, fallback) {
@@ -27,6 +29,7 @@ function load(key, fallback) {
   catch (e) { return fallback; }
 }
 function save(key, value) {
+  if (FRESH) return;
   try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* 저장 공간 부족 등 */ }
 }
 const store = {
@@ -121,9 +124,15 @@ const DEMO_LEDGER = [
   }
 ];
 
-if (!store.posts) { store.posts = DEMO_POSTS.slice(); save(STORE.posts, store.posts); }
-if (!store.ledger) { store.ledger = DEMO_LEDGER.slice(); save(STORE.ledger, store.ledger); }
-if (!localStorage.getItem(STORE.checks)) { save(STORE.checks, { place: false, cond: false, apply: false, alarm: false }); store.checks = load(STORE.checks, {}); }
+if (FRESH) {
+  store.posts = DEMO_POSTS.slice();
+  store.ledger = DEMO_LEDGER.slice();
+  store.checks = {};
+} else {
+  if (!store.posts) { store.posts = DEMO_POSTS.slice(); save(STORE.posts, store.posts); }
+  if (!store.ledger) { store.ledger = DEMO_LEDGER.slice(); save(STORE.ledger, store.ledger); }
+  if (!localStorage.getItem(STORE.checks)) { save(STORE.checks, { place: false, cond: false, apply: false, alarm: false }); store.checks = load(STORE.checks, {}); }
+}
 
 /* ---------- 필터 상태 ---------- */
 let filterRegion = "전체";
@@ -148,7 +157,10 @@ function toast(msg) {
   el.textContent = msg;
   el.classList.add("is-on");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("is-on"), 2600);
+  toastTimer = setTimeout(() => {
+    el.classList.remove("is-on");
+    setTimeout(() => { if (!el.classList.contains("is-on")) el.textContent = ""; }, 400);
+  }, 2600);
 }
 
 /* ---------- 탭 전환 ---------- */
