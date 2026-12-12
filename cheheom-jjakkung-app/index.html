@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>체험짝꿍 — 체험단 같이 갈 짝꿍 찾기</title>
+<meta name="description" content="혼자 가기 아까운 2인 체험단, 내 동네 짝꿍과 1:1로 함께 가고 다음 체험단으로 갚는 품앗이 매칭. 체험짝꿍 모바일 앱.">
+<meta name="theme-color" content="#f0502b">
+<meta name="color-scheme" content="light">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="체험짝꿍">
+
+<!-- 공유 미리보기 -->
+<meta property="og:title" content="체험짝꿍 — 체험단 같이 갈 짝꿍 찾기">
+<meta property="og:description" content="내 동네 짝꿍과 1:1 동행, 다음 체험단으로 갚는 품앗이. 지금 사전 신청 진행 중.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/icon-512.png">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= 상단 앱 헤더 ================= -->
+  <header class="appbar" id="appbar">
+    <div class="brand">
+      <img class="brand-mark" src="icons/icon-96.png" alt="체험짝꿍" width="36" height="36">
+      <div class="brand-txt">
+        <strong>체험짝꿍</strong>
+        <span id="headerSub">동네 체험단 1:1 품앗이</span>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-btn accent" id="installBtn" aria-label="앱 설치" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4 4.5-4"/><path d="M5 19h14"/></svg>
+    </button>
+    <button class="icon-btn" id="bellBtn" aria-label="소식">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 1 0-12 0c0 6.5-2.5 8.5-2.5 8.5h17S18 15 18 8.5"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+    </button>
+  </header>
+
+  <main class="main">
+
+    <!-- ================= 1. 홈 / 매칭 피드 ================= -->
+    <section class="view is-active" id="view-home" data-view="home" aria-label="매칭 피드">
+
+      <!-- 사전 신청 풀 배지 -->
+      <div class="pool">
+        <div class="pool-top">
+          <span class="pool-badge"><span class="dot"></span>사전 신청 진행 중</span>
+          <span class="pool-chip" style="margin-left:auto"><i>베타</i>지역별 대기</span>
+        </div>
+        <p class="pool-title">지금 <b>2명</b>이 짝꿍을 기다리고 있어요</p>
+        <p class="pool-sub">같은 지역 짝꿍이 들어오면 1:1로 바로 연결해 드려요.</p>
+        <div class="pool-rows">
+          <span class="pool-chip"><i>1호</i>포항 · 30대 여성 · 블로그</span>
+          <span class="pool-chip"><i>2호</i>서울 · 30대 여성 · 블로그·인스타</span>
+        </div>
+      </div>
+
+      <!-- 필터 -->
+      <div class="filters">
+        <div class="chip-row" id="regionChips" role="tablist" aria-label="지역 필터"></div>
+        <div class="chip-row cats" id="catChips" role="tablist" aria-label="카테고리 필터"></div>
+      </div>
+
+      <div class="sec-head">
+        <h2>같이 갈 짝꿍 구해요</h2>
+        <span class="count" id="feedCount">0</span>
+        <button class="link" id="homeCreateBtn">+ 모집 글 등록</button>
+      </div>
+
+      <div class="feed" id="feed"></div>
+
+      <button class="dashed-cta" id="homeCreateBtn2">+ 내 체험단 모집 글 올리기</button>
+      <p class="feed-note">카드를 누르면 동행 신청 안내가 열려요.<br>실제 매칭은 1:1 오픈채팅에서 운영자가 확인하고 연결해 드립니다.</p>
+    </section>
+
+    <!-- ================= 2. 품앗이 등록 (+) ================= -->
+    <section class="view" id="view-create" data-view="create" aria-label="품앗이 등록">
+
+      <div class="form-head">
+        <h1>내 체험단에 <em>짝꿍</em>을<br>모집해 보세요</h1>
+        <p>당첨된 2인 체험단을 등록하면 피드에 올라가고,<br>같이 갈 짝꿍이 동행을 신청할 수 있어요.</p>
+      </div>
+
+      <form class="form" id="postForm" novalidate>
+        <div class="field">
+          <label>지역 <span class="req">필수</span></label>
+          <div class="chip-row" id="formRegions" style="padding-bottom:2px"></div>
+          <input type="hidden" id="fRegion" value="">
+        </div>
+
+        <div class="field">
+          <label>카테고리 <span class="req">필수</span></label>
+          <div class="chip-row cats" id="formCats" style="padding-bottom:2px"></div>
+          <input type="hidden" id="fCat" value="">
+        </div>
+
+        <div class="field">
+          <label for="fPlace">체험단 · 매장 이름 <span class="req">필수</span></label>
+          <input class="input" id="fPlace" type="text" maxlength="40" placeholder="예) 성수동 ○○브런치 카페" autocomplete="off">
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="fDate">날짜 <span class="req">필수</span></label>
+            <input class="input" id="fDate" type="date">
+          </div>
+          <div class="field">
+            <label for="fTime">시간 <span class="req">필수</span></label>
+            <input class="input" id="fTime" type="time" value="11:30">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fMenu">메뉴 · 체험 내용 <span class="req">필수</span></label>
+          <textarea class="textarea" id="fMenu" maxlength="120" placeholder="예) 파스타 2종 + 음료 2잔 (2인 시식)"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="fCond">1인 품앗이 조건 <span class="opt">선택</span></label>
+          <input class="input" id="fCond" type="text" maxlength="50" placeholder="예) 같은 카테고리 체험 1회, 1개월 내">
+          <p class="hintline">갚을 때 받고 싶은 체험을 적어 주세요. 비워 두면 “같은 카테고리 1회”로 올라가요.</p>
+        </div>
+
+        <div class="field">
+          <label for="fNick">모집 닉네임 <span class="req">필수</span></label>
+          <input class="input" id="fNick" type="text" maxlength="12" placeholder="예) 성수동브런치" autocomplete="off">
+          <p class="hintline">실명 대신 닉네임으로 올려 주세요. 연락처는 글에 표시되지 않아요.</p>
+        </div>
+
+        <div class="form-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          <span>지금은 <b>베타</b>라 등록한 글이 이 기기에만 저장돼요. 실제 매칭은 운영자가 1:1 오픈채팅에서 확인한 뒤 진행됩니다.</span>
+        </div>
+
+        <button class="btn-primary" type="submit">모집 글 올리기</button>
+      </form>
+    </section>
+
+    <!-- ================= 3. 내 품앗이 ================= -->
+    <section class="view" id="view-ledger" data-view="ledger" aria-label="내 품앗이">
+
+      <div class="sec-head" style="margin-top:14px">
+        <h2>내 품앗이</h2>
+        <span class="count" id="ledgerCount">0</span>
+      </div>
+
+      <div class="ledger-hero">
+        <p class="lh-label">가장 급한 상환 기한</p>
+        <div class="lh-main"><b id="heroDday">—</b><span id="heroName">진행 중인 품앗이가 없어요</span></div>
+        <p class="lh-sub" id="heroSub">동행을 신청하거나 모집하면 여기서 기한을 관리할 수 있어요.</p>
+        <div class="lh-bar"><i id="heroBar" style="width:0%"></i></div>
+      </div>
+
+      <div class="sec-head"><h2>진행 중</h2><button class="link" id="ledgerHelp">기한 규칙</button></div>
+      <div class="ledger-list" id="ledgerList"></div>
+
+      <div class="sec-head"><h2>품앗이 규칙</h2></div>
+      <div class="rule-list">
+        <div class="rule">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v10H4z"/><path d="M8 12h.01M12 12h4"/></svg></div>
+          <div><b>매칭 성사 건당 1,000원</b><p>실제로 연결된 건에만 받아요. 신청만 하고 매칭이 안 되면 <em>0원</em>이에요.</p></div>
+        </div>
+        <div class="rule">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4.2"/></svg></div>
+          <div><b>기본 1개월, 최대 90일 상호 상환</b><p>받은 만큼 내 체험단으로 갚아요. 신청 이력 인증 <em>+30일</em>, 친구 초대 쿠폰 <em>+30일</em>.</p></div>
+        </div>
+        <div class="rule">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.6 7.5 9 4.4-1.4 7.5-4.6 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <div><b>미상환 시 이용내역 50% 정산</b><p>기한 안에 갚지 못하면 이용내역의 절반이 보증금에서 베푼 짝꿍에게 정산돼요.</p></div>
+        </div>
+      </div>
+
+      <div class="sec-head"><h2>내 약속 체크리스트</h2><span class="count" id="checkCount">0/4</span></div>
+      <div class="check-list" id="checkList"></div>
+    </section>
+
+    <!-- ================= 4. 안내 / 설치 ================= -->
+    <section class="view" id="view-guide" data-view="guide" aria-label="안내와 설치">
+
+      <div class="form-head">
+        <h1>체험짝꿍 <em>이용 안내</em></h1>
+        <p>혼자 가기 아까운 2인 체험단,<br>동네 짝꿍과 같이 가고 다음 체험단으로 갚아요.</p>
+      </div>
+
+      <!-- 이용 규칙 3단계 -->
+      <div class="sec-head"><h2>이용은 3단계</h2></div>
+      <div class="card" style="padding:16px 16px 14px">
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div class="step-body"><b>내가 당첨된 체험단을 올려요</b><p>지역·날짜·메뉴·품앗이 조건을 적으면 <em>매칭 피드</em>에 올라가요.</p></div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div class="step-body"><b>짝꿍과 함께 체험해요</b><p>같이 가서 각자 후기를 써요. 대리 체험은 안 되고 <em>본인이 직접 동행</em>합니다.</p></div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div class="step-body"><b>1개월 안에 내 체험단으로 갚아요</b><p>받은 만큼 돌려주면 끝. 신청 이력 인증과 친구 초대 쿠폰으로 <em>최대 90일</em>까지 가능해요.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 홈 화면 추가 -->
+      <div class="sec-head"><h2>홈 화면에 앱으로 추가</h2></div>
+      <div class="card" style="padding:14px">
+        <div class="install-tabs" id="installTabs">
+          <button data-os="ios" class="is-on">아이폰 (Safari)</button>
+          <button data-os="android">안드로이드 (Chrome)</button>
+        </div>
+        <div class="install-steps" id="installSteps"></div>
+        <button class="btn-ghost" id="installCta" style="margin-top:14px;display:none">지금 앱으로 설치하기</button>
+      </div>
+      <p class="hintline" style="margin:9px 4px 0">10초면 끝나요. 한 번 추가하면 앱처럼 전체 화면으로 열려요.</p>
+
+      <!-- 사전 신청 -->
+      <div class="sec-head"><h2>사전 신청 · 문의</h2></div>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <button class="link-card" id="signupCard">
+          <span class="lic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v4"/><path d="M19 4 10 13"/><path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6"/></svg></span>
+          <span class="ltx"><b>사전 신청 폼</b><span>cheheom-jjakkung.netlify.app</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+        <button class="link-card" id="chatCard">
+          <span class="lic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></span>
+          <span class="ltx"><b>1:1 오픈채팅 문의</b><span id="chatSub">매칭·기한 문의를 바로 남겨 주세요</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="note-box">
+        <b>운영 안내</b> · 체험짝꿍은 1:1 동행 매칭 서비스예요. 이성 교제 알선이 아니며, 각 체험단의 후기 조건과 이용 규정은 해당 캠페인을 따릅니다. 보증금·정산 세부 정책은 베타 기간에 확정해 공지해요.
+      </div>
+
+      <p class="footer"><b>체험짝꿍</b> · 베타 운영 중<br>© 2026 체험짝꿍</p>
+    </section>
+  </main>
+
+  <!-- ================= 하단 탭바 ================= -->
+  <nav class="tabbar" id="tabbar" aria-label="주요 메뉴">
+    <button class="tab is-on" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.6 12 3.5l8.5 7.1V20a1 1 0 0 1-1 1h-4.6v-5.6H9.1V21H4.5a1 1 0 0 1-1-1z"/></svg>
+      <span>홈</span>
+    </button>
+    <button class="tab tab-add" data-tab="create" aria-label="품앗이 등록">
+      <span class="plus-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></svg></span>
+      <span>등록</span>
+    </button>
+    <button class="tab" data-tab="ledger">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg>
+      <span>내 품앗이</span>
+    </button>
+    <button class="tab" data-tab="guide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>
+      <span>안내</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ================= 동행 신청 바텀시트 ================= -->
+<div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
+  <div class="dim" id="sheetDim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="handle"></div>
+    <h2 id="sheetTitle">동행 신청하기</h2>
+    <p class="sh-sub" id="sheetSub">짝꿍으로 함께 갈 수 있는지 확인하고 신청을 남겨 주세요.</p>
+    <div class="sh-post" id="sheetPost"></div>
+    <ul class="sh-list">
+      <li><span class="n">1</span><span>신청하면 1:1 오픈채팅으로 넘어가 <b>일정·장소</b>를 맞춰요.</span></li>
+      <li><span class="n">2</span><span>매칭이 성사되면 <b>건당 1,000원</b>이 발생해요.</span></li>
+      <li><span class="n">3</span><span>받은 만큼 <b>1개월 안에</b> 내 체험단으로 갚으면 끝나요.</span></li>
+    </ul>
+    <div class="sh-actions">
+      <button class="btn-primary" id="sheetChat">1:1 오픈채팅으로 신청</button>
+      <button class="btn-ghost" id="sheetForm">사전 신청 폼에서 먼저 신청하기</button>
+      <button class="sh-cancel" id="sheetCancel">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
