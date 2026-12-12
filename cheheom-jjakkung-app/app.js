@@ -5,7 +5,8 @@
    ========================================================================== */
 
 /* ---------- 연결 주소 (여기만 바꾸면 앱 전체에 반영됩니다) ---------- */
-const OPEN_CHAT_URL = ""; // 1:1 오픈채팅방 주소(예: https://open.kakao.com/o/xxxx). 비워 두면 사전 신청 폼으로 연결됩니다.
+/* 체험짝꿍 카카오톡 채널(@cheheomjjakkung) 1:1 채팅 — https://pf.kakao.com/_xmXkxmX */
+const OPEN_CHAT_URL = "https://pf.kakao.com/_xmXkxmX/chat"; // 비워 두면 사전 신청 폼으로 연결됩니다.
 const SIGNUP_URL = "https://cheheom-jjakkung.netlify.app"; // 사전 신청 폼 (Netlify Forms beta-signup)
 
 /* ---------- 기본 설정 ---------- */
@@ -296,7 +297,7 @@ function openSheet(post) {
     <p>${cat.emoji} ${esc(cat.label)} · ${esc(post.region)} · ${fmtDate(post.date)} ${esc(post.time)}</p>
     <p>${esc(post.menu)}</p>`;
   const applied = store.ledger.some(l => l.postId === post.id);
-  $("#sheetChat").textContent = applied ? "오픈채팅에서 이어서 이야기하기" : "1:1 오픈채팅으로 신청";
+  $("#sheetChat").textContent = applied ? "카톡 채널에서 이어서 이야기하기" : "카카오톡 1:1 채팅으로 신청";
   $("#sheetWrap").classList.add("is-open");
   $("#sheetWrap").setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -311,12 +312,8 @@ $("#sheetCancel").addEventListener("click", closeSheet);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 
 function openChat() {
-  if (OPEN_CHAT_URL) window.open(OPEN_CHAT_URL, "_blank", "noopener");
-  else {
-    window.open(SIGNUP_URL, "_blank", "noopener");
-    toast("1:1 채팅방을 준비 중이에요. 사전 신청 폼으로 먼저 남겨 주세요.");
-  }
-
+  // 체험짝꿍 카카오톡 채널 1:1 채팅(채널 주소가 비어 있으면 사전 신청 폼으로)
+  window.open(OPEN_CHAT_URL || SIGNUP_URL, "_blank", "noopener");
 }
 function markApplied(post) {
   const exists = store.ledger.find(l => l.postId === post.id);
@@ -398,7 +395,7 @@ function ledgerItem(l) {
       </div>`;
   } else if (l.kind === "wait") {
     actions = `<div class="ledger-actions">
-        <button class="primary" data-l="${esc(l.id)}" data-a="chat">오픈채팅 열기</button>
+        <button class="primary" data-l="${esc(l.id)}" data-a="chat">카톡 채널 열기</button>
         <button data-l="${esc(l.id)}" data-a="cancel">신청 취소</button>
       </div>`;
   } else {
@@ -488,7 +485,7 @@ $("#ledgerList").addEventListener("click", e => {
     renderLedger();
     toast(item.kind === "done" ? "상환 완료로 정리했어요. 약속 지키셨네요!" : "정리했어요.");
   } else if (act === "nudge") {
-    toast("오픈채팅에서 기한을 알려드릴게요.");
+    toast("카톡 채널 1:1 채팅에서 기한을 알려드릴게요.");
   } else if (act === "chat") {
     openChat();
   } else if (act === "cancel") {
@@ -716,7 +713,7 @@ function showIosBanner() {
 
 $("#signupCard").addEventListener("click", () => window.open(SIGNUP_URL, "_blank", "noopener"));
 $("#chatCard").addEventListener("click", openChat);
-$("#bellBtn").addEventListener("click", () => toast("새 매칭 소식은 1:1 오픈채팅으로 알려드려요."));
+$("#bellBtn").addEventListener("click", () => toast("새 매칭 소식은 체험짝꿍 카카오톡 채널로 알려드려요."));
 $("#ledgerHelp").addEventListener("click", () => {
   const el = $$("#view-ledger .rule-list")[0];
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
