@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>AI 에이전트 추천 모음 | 픽 & 뮤즈</title>
+<meta name="description" content="나만의 AI 비서 시작할 때 혜택 챙겨가세요. 피클 초대 링크와 Muse 추천인 코드(U4A77M)를 한 페이지에 모았어요.">
+<meta name="theme-color" content="#F6F7FB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 에이전트 추천 모음 | 픽 & 뮤즈">
+<meta property="og:description" content="나만의 AI 비서 시작할 때 혜택 챙겨가세요 ✨ 피클 초대 링크 + Muse 추천인 코드 U4A77M">
+<meta property="og:image" content="https://psykr0327.github.io/mommypick/ai/pickle_face.png">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<meta property="og:url" content="https://psykr0327.github.io/mommypick/ai/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://psykr0327.github.io/mommypick/ai/">
+<link rel="icon" type="image/png" href="pickle_face_180.png">
+<link rel="apple-touch-icon" href="pickle_face_180.png">
+<style>
+  :root{
+    --ink:#17181C;
+    --ink-soft:#6A7080;
+    --line:rgba(23,24,28,.08);
+    --card:#FFFFFF;
+    --green:#16AE58;
+    --green-deep:#0E9C4B;
+    --green-tint:#E9FBF0;
+    --violet:#6C5AF5;
+    --violet-deep:#5947E0;
+    --violet-tint:#F1EFFF;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:#F6F7FB}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    margin:0;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,"Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(70% 38% at 12% 0%, #DDF8E7 0%, rgba(221,248,231,0) 62%),
+      radial-gradient(64% 36% at 92% 2%, #E7E4FF 0%, rgba(231,228,255,0) 60%),
+      linear-gradient(180deg,#FBFCFE 0%, #F5F6FA 55%, #F2F3F8 100%);
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    padding:calc(env(safe-area-inset-top) + 34px) 18px calc(env(safe-area-inset-bottom) + 40px);
+    display:flex;
+    justify-content:center;
+  }
+  .wrap{width:100%;max-width:420px}
+
+  /* ---------------- hero ---------------- */
+  .hero{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:26px}
+  .avatar{
+    width:104px;height:104px;
+    border-radius:32px;
+    background:#fff;
+    padding:6px;
+    box-shadow:0 12px 28px rgba(22,174,88,.16), 0 2px 8px rgba(23,24,28,.06);
+    overflow:hidden;
+    margin-bottom:18px;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block}
+  h1{
+    font-size:25px;
+    line-height:1.35;
+    font-weight:800;
+    letter-spacing:-.7px;
+    margin:0 0 9px;
+  }
+  .sub{
+    font-size:14.5px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    margin:0;
+    letter-spacing:-.2px;
+  }
+
+  /* ---------------- cards ---------------- */
+  .card{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:20px 18px 18px;
+    margin-bottom:16px;
+    box-shadow:0 10px 26px rgba(23,24,28,.06);
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:-1px -1px auto -1px;
+    height:120px;
+    z-index:-1;
+    pointer-events:none;
+  }
+  .card--pickle::before{background:radial-gradient(85% 120% at 18% 0%, rgba(22,174,88,.16), rgba(22,174,88,0) 70%)}
+  .card--muse::before{background:radial-gradient(85% 120% at 18% 0%, rgba(108,90,245,.16), rgba(108,90,245,0) 70%)}
+
+  .head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .thumb{
+    flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:#fff;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb--violet{background:linear-gradient(160deg,#7E6DF7,#5B49E6)}
+  .thumb--violet svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .name{font-size:17px;font-weight:800;letter-spacing:-.4px;line-height:1.25;display:flex;align-items:baseline;gap:6px}
+  .name .en{font-size:12px;font-weight:600;color:var(--ink-soft);letter-spacing:0}
+  .badge{
+    display:inline-block;margin-top:6px;
+    font-size:11.5px;font-weight:700;letter-spacing:-.1px;
+    padding:4px 9px;border-radius:999px;line-height:1.3;
+  }
+  .badge--green{background:var(--green-tint);color:var(--green-deep)}
+  .badge--violet{background:var(--violet-tint);color:var(--violet-deep)}
+
+  .desc{
+    font-size:14px;line-height:1.68;color:#4C5260;
+    margin:0 0 16px;letter-spacing:-.25px;word-break:keep-all;
+  }
+
+  /* ---------------- muse code box ---------------- */
+  .codebox{
+    background:linear-gradient(180deg,#F7F5FF,#F1EEFF);
+    border:1.5px dashed rgba(108,90,245,.35);
+    border-radius:16px;
+    padding:13px 14px 15px;
+    text-align:center;
+    margin-bottom:10px;
+  }
+  .codebox .label{font-size:11px;font-weight:700;color:var(--violet-deep);letter-spacing:.6px;opacity:.85;margin-bottom:5px}
+  .codebox .code{
+    font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+    font-size:29px;font-weight:700;letter-spacing:5px;color:#3B2BC4;
+    line-height:1.2;margin:0;
+    -webkit-user-select:all;user-select:all;
+  }
+
+  /* ---------------- buttons ---------------- */
+  .btn{
+    -webkit-appearance:none;appearance:none;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;
+    min-height:50px;
+    padding:13px 16px;
+    border-radius:14px;
+    border:0;
+    font-family:inherit;
+    font-size:15px;font-weight:700;letter-spacing:-.3px;
+    text-decoration:none;
+    cursor:pointer;
+    transition:transform .12s ease, filter .15s ease, background .15s ease;
+    -webkit-user-select:none;user-select:none;
+  }
+  .btn:active{transform:scale(.982)}
+  .btn svg{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .btn--primary{color:#fff;box-shadow:0 6px 16px rgba(23,24,28,.13)}
+  .btn--green{background:linear-gradient(180deg,#1FBE63,#11A451);box-shadow:0 6px 16px rgba(17,164,81,.28)}
+  .btn--violet{background:linear-gradient(180deg,#7B69F8,#5B48E4);box-shadow:0 6px 16px rgba(91,72,228,.28)}
+  .btn--ghost{
+    background:#fff;color:var(--ink);
+    border:1.5px solid rgba(23,24,28,.12);
+    box-shadow:0 1px 2px rgba(23,24,28,.04);
+  }
+  .btn--ghost svg{stroke:#6A7080}
+  .btn--tint-violet{
+    background:var(--violet-tint);color:var(--violet-deep);
+    border:1.5px solid rgba(108,90,245,.18);
+  }
+  .btn + .btn{margin-top:9px}
+  .btn.is-done{background:#E8F8EE !important;color:var(--green-deep) !important;border-color:rgba(22,174,88,.35) !important;box-shadow:none !important}
+  .btn.is-done svg{stroke:var(--green-deep)}
+
+  .note{
+    display:flex;align-items:flex-start;gap:7px;
+    font-size:12.5px;line-height:1.55;letter-spacing:-.2px;
+    color:#5B49C9;background:rgba(108,90,245,.07);
+    border-radius:12px;padding:10px 12px;margin:13px 0 0;
+    word-break:keep-all;
+  }
+  .note b{font-weight:800}
+
+  /* ---------------- footer ---------------- */
+  footer{margin-top:24px;text-align:center}
+  .foot{
+    font-size:11.5px;line-height:1.65;color:#8B91A0;
+    margin:16px 0 0;letter-spacing:-.15px;word-break:keep-all;
+  }
+
+  /* ---------------- toast ---------------- */
+  #toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(env(safe-area-inset-bottom) + 26px);
+    transform:translate(-50%, 16px);
+    max-width:calc(100% - 40px);
+    background:rgba(23,24,28,.92);
+    color:#fff;
+    font-size:13.5px;font-weight:600;letter-spacing:-.2px;
+    padding:11px 18px;border-radius:999px;
+    box-shadow:0 8px 22px rgba(23,24,28,.24);
+    opacity:0;pointer-events:none;
+    transition:opacity .2s ease, transform .22s cubic-bezier(.2,.8,.3,1);
+    z-index:99;
+    backdrop-filter:saturate(180%) blur(8px);
+    -webkit-backdrop-filter:saturate(180%) blur(8px);
+    text-align:center;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  #toast.show{opacity:1;transform:translate(-50%, 0)}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important}
+    .btn:active{transform:none}
+  }
+  @media (min-width:480px){
+    body{padding-top:52px}
+    h1{font-size:27px}
+    .avatar{width:112px;height:112px;border-radius:34px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="avatar">
+      <picture>
+        <source srcset="pickle_face.webp" type="image/webp">
+        <img src="pickle_face.png" alt="피클 캐릭터" width="400" height="400">
+      </picture>
+    </div>
+    <h1>AI 에이전트 추천 모음</h1>
+    <p class="sub">나만의 AI 비서 시작할 때 혜택 챙겨가세요 ✨</p>
+  </header>
+
+  <!-- ---------- 카드 1 : 피클 ---------- -->
+  <section class="card card--pickle">
+    <div class="head">
+      <div class="thumb">
+        <picture>
+          <source srcset="pickle_face.webp" type="image/webp">
+          <img src="pickle_face.png" alt="" width="400" height="400">
+        </picture>
+      </div>
+      <div>
+        <div class="name">피클 <span class="en">Pickle</span></div>
+        <span class="badge badge--green">AI 에이전트 · 친구 초대</span>
+      </div>
+    </div>
+
+    <p class="desc">나만의 AI 에이전트, 피클에 초대해요. 피클에 가입하면 서로의 피클끼리 이야기할 수 있어요.</p>
+
+    <a class="btn btn--primary btn--green" href="https://pickle.com/i/KC4WTLTN7XF9" target="_blank" rel="noopener noreferrer">
+      피클 시작하기
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+    </a>
+    <button type="button" class="btn btn--ghost" data-copy="https://pickle.com/i/KC4WTLTN7XF9" data-toast="피클 초대 링크를 복사했어요" data-done="초대 링크 복사 완료 ✓">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 5.6A2.6 2.6 0 0 0 12.4 3H6.6A2.6 2.6 0 0 0 4 5.6v5.8A2.6 2.6 0 0 0 6.6 14"/></svg>
+      <span class="btn-label">초대 링크 복사</span>
+    </button>
+  </section>
+
+  <!-- ---------- 카드 2 : 뮤즈 ---------- -->
+  <section class="card card--muse">
+    <div class="head">
+      <div class="thumb thumb--violet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.2 9l5.8 1-4.4 4 1.3 5.6L12 16.8 7.1 19.6 8.4 14 4 10l5.8-1z"/></svg>
+      </div>
+      <div>
+        <div class="name">뮤즈 <span class="en">Muse</span></div>
+        <span class="badge badge--violet">토큰 10억 개 혜택 · 코드 U4A77M</span>
+      </div>
+    </div>
+
+    <p class="desc">나를 위한 개인 AI 에이전트, Muse를 만나보세요. 가입 후 48시간 이내에 설정에서 아래 코드를 입력하면 우리 모두 Muse 토큰 10억 개를 받을 수 있어요!</p>
+
+    <div class="codebox">
+      <div class="label">추천인 코드</div>
+      <p class="code">U4A77M</p>
+    </div>
+
+    <button type="button" class="btn btn--tint-violet" data-copy="U4A77M" data-toast="코드 U4A77M 복사 완료!" data-done="코드 복사 완료 ✓">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 5.6A2.6 2.6 0 0 0 12.4 3H6.6A2.6 2.6 0 0 0 4 5.6v5.8A2.6 2.6 0 0 0 6.6 14"/></svg>
+      <span class="btn-label">코드 U4A77M 복사하기</span>
+    </button>
+
+    <a class="btn btn--primary btn--violet" href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">
+      Muse 가입하러 가기
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+    </a>
+
+    <p class="note"><span aria-hidden="true">💡</span><span>가입 후 <b>48시간 이내</b> → 설정에서 코드 <b>U4A77M</b> 입력 필수!</span></p>
+  </section>
+
+  <footer>
+    <button type="button" class="btn btn--ghost" id="copyPage" data-toast="페이지 링크를 복사했어요" data-done="링크 복사 완료 ✓">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.8a4.2 4.2 0 0 0 6 0l2.6-2.6a4.24 4.24 0 0 0-6-6L11.2 6.6"/><path d="M14 10.2a4.2 4.2 0 0 0-6 0L5.4 12.8a4.24 4.24 0 0 0 6 6l1.4-1.4"/></svg>
+      <span class="btn-label">이 페이지 링크 복사하기</span>
+    </button>
+    <p class="foot">버튼을 누르면 새 창에서 열려요. 혜택 조건은 각 서비스 정책에 따라 달라질 수 있어요.</p>
+  </footer>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    // restart transition
+    toastEl.classList.remove('show');
+    void toastEl.offsetWidth;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+    if(navigator.vibrate){ try{ navigator.vibrate(10); }catch(e){} }
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.width = '1px';
+    ta.style.height = '1px';
+    ta.style.padding = '0';
+    ta.style.border = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function flash(btn){
+    var label = btn.querySelector('.btn-label');
+    if(!label) return;
+    if(btn.dataset._orig === undefined) btn.dataset._orig = label.textContent;
+    btn.classList.add('is-done');
+    label.textContent = btn.dataset.done || '복사 완료 ✓';
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){
+      btn.classList.remove('is-done');
+      label.textContent = btn.dataset._orig;
+    }, 1900);
+  }
+
+  document.querySelectorAll('[data-copy], #copyPage').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.dataset.copy || window.location.href.split('#')[0];
+      copyText(text).then(function(ok){
+        if(ok){
+          showToast(btn.dataset.toast || '복사 완료!');
+          flash(btn);
+        }else{
+          showToast('자동 복사가 막혔어요. 길게 눌러 복사해 주세요');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
