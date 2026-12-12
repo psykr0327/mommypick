@@ -38,18 +38,27 @@
     min-height:100vh;
     min-height:100dvh;
     margin:0;
+    position:relative;
     color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,"Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
     -webkit-font-smoothing:antialiased;
+    background:transparent;
+    padding:calc(env(safe-area-inset-top) + 34px) 18px calc(env(safe-area-inset-bottom) + 40px);
+    display:flex;
+    justify-content:center;
+  }
+  /* iOS 사파리·인앱 브라우저에서 background-attachment:fixed가 깨지지 않도록 고정 레이어로 처리 */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
     background:
       radial-gradient(70% 38% at 12% 0%, #DDF8E7 0%, rgba(221,248,231,0) 62%),
       radial-gradient(64% 36% at 92% 2%, #E7E4FF 0%, rgba(231,228,255,0) 60%),
       linear-gradient(180deg,#FBFCFE 0%, #F5F6FA 55%, #F2F3F8 100%);
     background-repeat:no-repeat;
-    background-attachment:fixed;
-    padding:calc(env(safe-area-inset-top) + 34px) 18px calc(env(safe-area-inset-bottom) + 40px);
-    display:flex;
-    justify-content:center;
   }
   .wrap{width:100%;max-width:420px}
 
