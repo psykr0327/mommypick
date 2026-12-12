@@ -1,5 +1,5 @@
 /* 체험짝꿍 서비스 워커 — 앱 셸 오프라인 캐시 */
-const VERSION = "cjj-v1.0.1";
+const VERSION = "cjj-v1.0.2";
 const SHELL = [
   "./",
   "./index.html",
@@ -40,25 +40,31 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // 외부 주소는 그대로
 
-  // 페이지 이동: 네트워크 우선, 실패하면 캐시된 앱 셸
-  if (req.mode === "navigate") {
+  // 페이지 이동 · 스타일 · 스크립트: 네트워크 우선(업데이트가 바로 반영), 실패 시 캐시
+  const dest = req.destination;
+  if (req.mode === "navigate" || dest === "style" || dest === "script" || dest === "document") {
     event.respondWith(
       (async () => {
+        const cache = await caches.open(VERSION);
         try {
           const fresh = await fetch(req);
-          const cache = await caches.open(VERSION);
-          cache.put("./index.html", fresh.clone());
+          if (fresh && fresh.status === 200) {
+            if (req.mode === "navigate") cache.put("./index.html", fresh.clone());
+            else cache.put(req, fresh.clone());
+          }
           return fresh;
         } catch (e) {
-          const cache = await caches.open(VERSION);
-          return (await cache.match("./index.html")) || (await cache.match("./")) || Response.error();
+          return (await cache.match(req, { ignoreSearch: true })) ||
+            (await cache.match("./index.html")) ||
+            (await cache.match("./")) ||
+            Response.error();
         }
       })()
     );
     return;
   }
 
-  // 정적 자원: 캐시 우선 + 뒤에서 갱신
+  // 이미지 등 정적 자원: 캐시 우선 + 뒤에서 갱신
   event.respondWith(
     (async () => {
       const cache = await caches.open(VERSION);

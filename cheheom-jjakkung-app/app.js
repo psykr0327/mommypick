@@ -43,19 +43,24 @@ function isoDate(d) {
 }
 function fromOffset(days) { return isoDate(new Date(Date.now() + days * DAY)); }
 function daysUntil(iso) {
-  return Math.round((startOfDay(iso + "T00:00:00") - startOfDay(new Date())) / DAY);
+  const t = startOfDay(iso + "T00:00:00").getTime();
+  if (isNaN(t)) return NaN;
+  return Math.round((t - startOfDay(new Date()).getTime()) / DAY);
 }
 const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
 function fmtDate(iso) {
   const d = new Date(iso + "T00:00:00");
+  if (isNaN(d.getTime())) return "날짜 미정";
   return `${d.getMonth() + 1}/${d.getDate()}(${WEEK[d.getDay()]})`;
 }
 function fmtFull(iso) {
   const d = new Date(iso + "T00:00:00");
+  if (isNaN(d.getTime())) return "기한 미정";
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
 }
 function ddayText(iso) {
   const n = daysUntil(iso);
+  if (isNaN(n)) return "";
   if (n > 0) return "D-" + n;
   if (n === 0) return "오늘";
   return "마감";
@@ -128,6 +133,14 @@ let currentPost = null;
 /* ---------- 공통 UI ---------- */
 const $ = sel => document.querySelector(sel);
 const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+function markError(id) {
+  const el = $("#" + id);
+  if (!el) return;
+  el.classList.add("is-error");
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(() => el.focus({ preventScroll: true }), 260);
+}
 
 let toastTimer = null;
 function toast(msg) {
@@ -557,6 +570,25 @@ $("#postForm").addEventListener("submit", e => {
   if (!time) missing.push("time");
   if (!menu) missing.push("menu");
   if (!nick) missing.push("nick");
+
+  if (!missing.length) {
+    const dnum = new Date(date + "T00:00:00").getTime();
+    if (isNaN(dnum)) {
+      toast("날짜를 다시 골라 주세요.");
+      markError("fDate");
+      return;
+    }
+    if (dnum < startOfDay(new Date()).getTime()) {
+      toast("오늘 이후 날짜로 골라 주세요.");
+      markError("fDate");
+      return;
+    }
+    if (!/^\d{2}:\d{2}$/.test(time)) {
+      toast("시간을 다시 골라 주세요.");
+      markError("fTime");
+      return;
+    }
+  }
 
   if (missing.length) {
     const first = missing[0];
