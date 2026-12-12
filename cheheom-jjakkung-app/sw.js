@@ -1,5 +1,5 @@
 /* 체험짝꿍 서비스 워커 — 앱 셸 오프라인 캐시 */
-const VERSION = "cjj-v1.0.3";
+const VERSION = "cjj-v1.0.4";
 const SHELL = [
   "./",
   "./index.html",
