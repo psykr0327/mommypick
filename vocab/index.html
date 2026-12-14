@@ -6278,11 +6278,11 @@ window.VOCAB_SCENES = {"accident": "street|💥|🚗,🚑","account": "screen|�
       if (e.target.closest("#lifeCancel")) { app.lifeEdit = false; renderHome(); return; }
       if (e.target.closest("#lifeAdd")) {
         const items = loadLifeItems();
-        items.push({ id: "c" + Date.now().toString(36), ic: "🌱", label: "" });
+        items.push({ id: "c" + Date.now().toString(36), ic: "🌱", label: "새 항목" });
         saveLifeItems(items);
         renderHome();
         const inputs = $$(".le-input");
-        if (inputs.length) setTimeout(() => inputs[inputs.length - 1].focus(), 60);
+        if (inputs.length) setTimeout(() => { const last = inputs[inputs.length - 1]; last.focus(); last.select(); }, 60);
         return;
       }
       const del = e.target.closest("[data-life-del]");
