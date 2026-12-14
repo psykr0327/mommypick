@@ -3329,7 +3329,7 @@ window.VOCAB_SCENES = {"accident": "street|💥|🚗,🚑","account": "screen|�
   const WEEKLY_ROWS = [
     { k: "essay", ic: "📝", label: "영어 에세이 쓰기 & 리라이트" }
   ];
-  const weeklyRows = () => [];
+  const weeklyRows = () => (app.kid === "sj" ? WEEKLY_ROWS : []);
 
   function loadWeekly(k) {
     const raw = readJSON(weekKey(k || app.kid), null);
@@ -5812,20 +5812,32 @@ window.VOCAB_SCENES = {"accident": "street|💥|🚗,🚑","account": "screen|�
   }
 
   /* ---- 🌱 오늘의 생활지도 (엄마가 항목 추가·수정·삭제) ---- */
-  const LIFE_DEFAULT = [
-    { id: "study", ic: "⏰", label: "공부 시간 지키고 시작할 때 징징거리지 않기" },
-    { id: "brush", ic: "🪥", label: "스스로 양치·씻기" },
-    { id: "desk", ic: "🧹", label: "내 책상·방 정리하기" },
-    { id: "phone", ic: "📵", label: "폰·게임 시간 약속 지키기" },
-    { id: "kind", ic: "🤝", label: "동생·누나랑 고운 말 쓰기" },
-    { id: "bag", ic: "🎒", label: "내일 준비물·가방 챙기기" }
-  ];
+  const LIFE_DEFAULT = {
+    sj: [
+      { id: "study", ic: "⏰", label: "공부 시간 지키고 시작할 때 징징거리지 않기" },
+      { id: "brush", ic: "🪥", label: "스스로 양치·씻기" },
+      { id: "desk", ic: "🧹", label: "내 책상·방 정리하기" },
+      { id: "phone", ic: "🌙", label: "자기 3시간 전 태블릿·폰 보지 않기" },
+      { id: "kind", ic: "🤝", label: "형제자매랑 고운 말 쓰기" },
+      { id: "bag", ic: "🎒", label: "내일 준비물·가방 챙기기" }
+    ],
+    se: [
+      { id: "study", ic: "⏰", label: "공부 시간 지키고 시작할 때 징징거리지 않기" },
+      { id: "brush", ic: "🪥", label: "스스로 양치·씻기" },
+      { id: "desk", ic: "🧹", label: "내 책상·방 정리하기" },
+      { id: "phone", ic: "🌙", label: "자기 3시간 전 태블릿·폰 보지 않기" },
+      { id: "kind", ic: "🤝", label: "형제자매랑 고운 말 쓰기" },
+      { id: "bag", ic: "🎒", label: "내일 준비물·가방 챙기기" }
+    ]
+  };
+  const defaultLife = () => (LIFE_DEFAULT[app.kid] || LIFE_DEFAULT.se).map((x) => ({ id: x.id, ic: x.ic, label: x.label }));
+
   const lifeItemsKey = (k) => "kids_vocab_" + k + "_life_items";
   const lifeKey = (k) => "kids_vocab_" + k + "_life";
 
   function loadLifeItems(k) {
     const raw = readJSON(lifeItemsKey(k || app.kid), null);
-    if (!Array.isArray(raw) || !raw.length) return LIFE_DEFAULT.map((x) => ({ id: x.id, ic: x.ic, label: x.label }));
+    if (!Array.isArray(raw) || !raw.length) return defaultLife();
     return raw.filter((x) => x && x.id && x.label).map((x) => ({ id: String(x.id), ic: String(x.ic || "🌱"), label: String(x.label) }));
   }
   function saveLifeItems(list) { writeJSON(lifeItemsKey(app.kid), list); }
