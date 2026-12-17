@@ -6451,6 +6451,13 @@ window.VOCAB_SCENES = {"accident": "street|💥|🚗,🚑","account": "screen|�
       }
     });
 
+    // 결과 카드(#doneArea)는 #studyArea의 형제라 따로 받는다
+    $("#doneArea").addEventListener("click", (e) => {
+      const t = e.target;
+      if (t.closest("#nextDayStudy")) { goNextDay("study"); return; }
+      if (t.closest("#goQuizNow")) { setView("quiz"); startQuiz({ kind: "day" }); return; }
+    });
+
     $("#quizArea").addEventListener("click", (e) => {
       if (e.target.closest("#nextDayAfterQuiz")) { goNextDay("study"); return; }
       if (e.target.closest("#quizStart")) { startQuiz({ kind: "day" }); return; }
